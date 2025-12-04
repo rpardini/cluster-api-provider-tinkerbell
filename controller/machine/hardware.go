@@ -159,7 +159,7 @@ func (scope *machineReconcileScope) ensureHardware() (*tinkv1.Hardware, error) {
 	}
 
 	scope.tinkerbellMachine.Spec.HardwareName = hw.Name
-	scope.tinkerbellMachine.Spec.ProviderID = fmt.Sprintf("%s://%s/%s", ProviderIDScheme, hw.Namespace, hw.Name)
+	scope.tinkerbellMachine.Spec.ProviderID = fmt.Sprintf("%s://%s/%s/%s", ProviderIDScheme, hw.Namespace, hw.Name, scope.tinkerbellMachine.Name)
 
 	// Persist the hardware's namespace as the target namespace for all
 	// Tinkerbell resources. The Hardware namespace is authoritative because
