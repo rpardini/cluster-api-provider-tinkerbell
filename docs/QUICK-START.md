@@ -399,8 +399,8 @@ will not be applied to the machine.
 
 **`PROVIDER_ID` placeholder:** CAPT looks for the literal string `PROVIDER_ID` in the
 bootstrap cloud-config (from the CAPI `Machine`'s bootstrap `Secret`) and replaces it with
-the actual provider ID (`tinkerbell://<namespace>/<hardware-name>`) before writing the
-data to `Hardware.spec.userData`. If you are using the default CAPI Kubeadm bootstrap
+the actual provider ID (`tinkerbell://<namespace>/<hardware-name>/<machine-name>`, where
+`<machine-name>` is the `TinkerbellMachine` name) before writing the data to `Hardware.spec.userData`. If you are using the default CAPI Kubeadm bootstrap
 provider, this is handled automatically and no action is needed. This is only relevant
 if you are using a custom (non-Kubeadm) bootstrap provider that generates its own
 cloud-config — in that case, include the literal string `PROVIDER_ID` wherever the
